@@ -106,7 +106,7 @@ git init
 git add .
 git commit -m "Initial commit: customer-churn-defender ADK agent"
 git branch -M main
-git remote add origin https://github.com/<your-username>/customer-churn-defender.git
+git remote add origin https://github.com/Gandhamvinaykumar/customer-churn-defender.git
 git push -u origin main
 ```
 

@@ -42,12 +42,28 @@ def attach_reasoning_engine_routes(app: FastAPI) -> None:
         if runtime is None:
             from app.agent import app as adk_app
 
+            import google.auth
+            from google.auth.exceptions import DefaultCredentialsError
+            instrumentor_builder = None
+            try:
+                google.auth.default()
+            except DefaultCredentialsError:
+                import google.auth.credentials
+                import vertexai
+                vertexai.init(
+                    project="dummy-project",
+                    location="us-central1",
+                    credentials=google.auth.credentials.AnonymousCredentials(),
+                )
+                instrumentor_builder = lambda *args, **kwargs: None
+
             # Reuse the process-wide services so sessions created here are
             # visible to the adk_api and A2A paths, and vice versa (see services.py).
             runtime = AdkApp(
                 app=adk_app,
                 session_service_builder=services.get_session_service,
                 artifact_service_builder=services.get_artifact_service,
+                instrumentor_builder=instrumentor_builder,
             )
             runtime.set_up()
             operations = runtime.register_operations()

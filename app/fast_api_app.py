@@ -39,9 +39,17 @@ load_dotenv()
 setup_telemetry()
 # Must run before get_fast_api_app to set the tracer provider resource.
 setup_agent_engine_telemetry()
-_, project_id = google.auth.default()
-logging_client = google_cloud_logging.Client()
-logger = logging_client.logger(__name__)
+try:
+    _, project_id = google.auth.default()
+    logging_client = google_cloud_logging.Client()
+    logger = logging_client.logger(__name__)
+except Exception:
+    import logging as python_logging
+    python_logging.basicConfig(level=python_logging.INFO)
+    class LocalLogger:
+        def log_struct(self, data: dict, severity: str = "INFO") -> None:
+            python_logging.info(f"[{severity}] {data}")
+    logger = LocalLogger()
 allow_origins = (
     os.getenv("ALLOW_ORIGINS", "").split(",") if os.getenv("ALLOW_ORIGINS") else None
 )
