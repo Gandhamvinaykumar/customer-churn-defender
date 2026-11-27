@@ -24,6 +24,8 @@ make install
 make playground        # Opens UI at http://127.0.0.1:18081
 ```
 
+Never commit `.env` to GitHub; it may contain your API key.
+
 ## Architecture Diagram
 
 ```
@@ -102,25 +104,6 @@ Paste these realistic account-review requests into the Playground UI. These are 
 1. **`404 Model Not Found`**: Ensure your `.env` sets `GEMINI_MODEL=gemini-2.5-flash`. Older `gemini-1.5-*` models are retired.
 2. **`Changes not reflecting in UI (Windows)`**: Windows event loop requires restarting the server after code edits. Stop the server with `CTRL+C` or task kill port 18081 and rerun `make playground`.
 3. **`MCP Tool Connection Error`**: Ensure `uv` is installed and accessible on PATH so the stdio subprocess can spawn `app.mcp_server`.
-
-## Push to GitHub
-
-1. Create a new repository at https://github.com/new
-   * Name: `customer-churn-defender`
-   * Visibility: Public or Private
-   * Do **NOT** initialize with README (already present).
-
-2. In your terminal, run:
-```bash
-git init
-git add .
-git commit -m "Initial commit: customer-churn-defender ADK agent"
-git branch -M main
-git remote add origin https://github.com/Gandhamvinaykumar/customer-churn-defender.git
-git push -u origin main
-```
-
-⚠ **NEVER push `.env` to GitHub. Your API key will be exposed publicly.**
 
 ## Assets
 * Architecture Diagram: `assets/architecture_diagram.png`
