@@ -59,15 +59,21 @@ def security_checkpoint(user_input: str) -> str:
     if "override discount to 100%" in clean_text.lower() or "free forever" in clean_text.lower():
         audit_log("UNAUTHORIZED_DISCOUNT_REQUEST", "WARNING", {"input": user_input})
         return "[SECURITY_EVENT] Warning: Retention discount requests exceeding 25% require VP approval."
-
+    
+        # 3b. Any explicit discount above the 25% authorization limit also needs VP approval
+    if "discount" in clean_text.lower():
+        for pct in re.findall(r"(\d+(?:\.\d+)?)\s*%", clean_text):
+            if float(pct) > 25:
+                audit_log("UNAUTHORIZED_DISCOUNT_REQUEST", "WARNING", {"input": user_input, "requested_pct": float(pct)})
+                return "[SECURITY_EVENT] Warning: Retention discount requests exceeding 25% require VP approval."
     return clean_text
 
 # Define Gemini Model instance with robust HTTP 429 backoff retry options for free tier quotas
 model_instance = Gemini(
     model=config.model,
     retry_options=types.HttpRetryOptions(
-        attempts=5,
-        initial_delay=6.0,
+        attempts=8,
+        initial_delay=8.0,
         max_delay=60.0,
         http_status_codes=[429, 500, 503]
     ),
