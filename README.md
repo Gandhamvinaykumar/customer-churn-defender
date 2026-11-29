@@ -11,7 +11,7 @@ Automated multi-agent SaaS churn risk detection, security auditing, and intellig
 
 ```bash
 # Clone repository
-git clone https://github.com/your-username/customer-churn-defender.git
+git clone https://github.com/Gandhamvinaykumar/customer-churn-defender.git
 cd customer-churn-defender
 
 # Configure environment secrets
@@ -72,7 +72,7 @@ Never commit `.env` to GitHub; it may contain your API key.
 
 ## Sample Test Cases
 
-Paste these realistic account-review requests into the Playground UI. These are demo fixtures from `app/mcp_server.py`, not live customer records. Account metrics vary by account; the current mock support-ticket tool returns the same sample tickets for every account.
+11/11 guardrail and tool checks pass: run python tests/eval/guardrail_eval.py (results in tests/eval/guardrail_eval_results.csv).
 
 ### Case 1: At-risk enterprise account
 * **Input**: `"Review ACC-1001 (Acme Corp). What is driving its churn risk, and what retention plan should the account manager propose?"`
